@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dwy2mmseg6yu5"]
+
+[ext_resource type="Texture2D" uid="uid://dbsvlvwmp3pg" path="res://icon.svg" id="1_i2kja"]
+[ext_resource type="Script" uid="uid://blk3o5sgybc2w" path="res://Scenes/RhythmScene/Scripts/rider_node3d.gd" id="2_dv1f3"]
+
+[node name="Sprite3D" type="Sprite3D" unique_id=1090805533]
+modulate = Color(0, 1, 0, 0.627451)
+texture = ExtResource("1_i2kja")
+script = ExtResource("2_dv1f3")

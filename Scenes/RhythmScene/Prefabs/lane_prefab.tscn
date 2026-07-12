@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://5xbhylywcvci"]
+
+[ext_resource type="Texture2D" uid="uid://ccpob6t2x7vp3" path="res://Assets/test.png" id="1_f3ile"]
+[ext_resource type="Script" uid="uid://r1iauucxxxv2" path="res://Scenes/RhythmScene/Scripts/lane_prefab.gd" id="1_oa727"]
+[ext_resource type="Script" uid="uid://cs1fvkdaub1ev" path="res://Scenes/RhythmScene/Scripts/trail_node.gd" id="2_hw15i"]
+
+[sub_resource type="Curve3D" id="Curve3D_dhe8f"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 10.5, 0, 0, 0, 0, 0, 0, 0, 0, -6.3),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[node name="LanePrefab" type="Node3D" unique_id=1222383709 node_paths=PackedStringArray("my_path")]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0)
+script = ExtResource("1_oa727")
+my_path = NodePath("Path3D")
+
+[node name="Path3D" type="Path3D" parent="." unique_id=986432671 node_paths=PackedStringArray("path_follow")]
+transform = Transform3D(1, 0, 0, 0, 1.5, 0, 0, 0, 1, 0, -2.915274e-07, -3.3346848)
+curve = SubResource("Curve3D_dhe8f")
+script = ExtResource("2_hw15i")
+path_follow = NodePath("PathFollow3D")
+
+[node name="PathFollow3D" type="PathFollow3D" parent="Path3D" unique_id=643822219]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10.5)
+
+[node name="Middle" type="Sprite3D" parent="." unique_id=505881672]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+modulate = Color(1, 0.37254903, 1, 0.27058825)
+texture = ExtResource("1_f3ile")
